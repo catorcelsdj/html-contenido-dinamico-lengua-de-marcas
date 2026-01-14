@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios HTML5 - Contenido Dinámico</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        /* ===== ESTILOS EJERCICIO 1 ===== */
+        dialog {
+            border: none;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        /* ===== ESTILOS EJERCICIO 3 ===== */
+        #caja {
+            width: 120px;
+            height: 60px;
+            background: #4caf50;
+            color: white;
+            text-align: center;
+            line-height: 60px;
+            user-select: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= EJERCICIO 1 ================= -->
+    <h2>Ejercicio 1: Ventana de diálogo</h2>
+
+    <dialog id="miDialogo">
+        <p>Este es un mensaje en una ventana de diálogo.</p>
+        <button id="cerrar">Cerrar</button>
+    </dialog>
+
+    <button id="abrir">Abrir diálogo</button>
+
+    <!-- ================= EJERCICIO 2 ================= -->
+    <h2>Ejercicio 2: Barra de progreso</h2>
+
+    <p>
+        Cargando archivo
+        <progress id="barra" value="0" max="100">0%</progress>
+    </p>
+
+    <!-- ================= EJERCICIO 3 ================= -->
+    <h2>Ejercicio 3: Drag and Drop</h2>
+
+    <div id="caja"
+         draggable="true"
+         ondragstart="inicioDrag()"
+         ondragend="finDrag()">
+        Arrástrame
+    </div>
+
+    <script>
+        /* ===== EJERCICIO 1 ===== */
+        const dialogo = document.getElementById("miDialogo");
+        document.getElementById("abrir").onclick = () => dialogo.showModal();
+        document.getElementById("cerrar").onclick = () => dialogo.close();
+
+        /* ===== EJERCICIO 2 ===== */
+        const barra = document.getElementById("barra");
+        let progreso = 0;
+
+        setInterval(() => {
+            progreso += 10;
+            if (progreso > 100) {
+                progreso = 0; // vuelve a empezar
+            }
+            barra.value = progreso;
+            barra.textContent = progreso + "%";
+        }, 500);
+
+        /* ===== EJERCICIO 3 ===== */
+        function inicioDrag() {
+            console.log("Empezó el arrastre");
+            document.getElementById("caja").style.background = "orange";
+        }
+
+        function finDrag() {
+            console.log("Se soltó el elemento");
+            document.getElementById("caja").style.background = "#4caf50";
+        }
+    </script>
+
+</body>
+</html>
